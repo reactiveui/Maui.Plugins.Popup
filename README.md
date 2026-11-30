@@ -252,6 +252,33 @@ A base popup page that implements `IViewFor` for use without a specific ViewMode
 ### `ReactivePopupPage<TViewModel>`
 A strongly-typed popup page that implements `IViewFor<TViewModel>`, providing compile-time safety and IntelliSense support for your ViewModel.
 
+#### ViewModel and BindingContext
+
+`ViewModel` and `BindingContext` stay in sync.
+
+- Setting `BindingContext` to a `TViewModel` sets `ViewModel` to the same instance.
+- Setting `ViewModel` sets `BindingContext` to the same instance.
+- Setting `BindingContext` to an object of another type keeps that object in `BindingContext` and leaves `ViewModel` null. This matches Mopups' `PopupPage`, which accepts any binding context. It is the same whether or not a view model was set before.
+- Setting either one to `null` clears both.
+
+```csharp
+var popup = new ConfirmPopup();
+
+popup.BindingContext = new ConfirmViewModel();
+// popup.ViewModel is the same ConfirmViewModel.
+
+popup.BindingContext = "not a view model";
+// popup.BindingContext is the string and popup.ViewModel is null.
+
+popup.ViewModel = new ConfirmViewModel();
+// popup.BindingContext is the new ConfirmViewModel.
+
+popup.ViewModel = null;
+// popup.BindingContext and popup.ViewModel are both null.
+```
+
+The non-generic `ReactivePopupPage` keeps `ViewModel` and `BindingContext` as the same object of any type.
+
 ## Contribute
 
 ReactiveUI.Maui.Plugins.Popup is part of [ReactiveUI](https://github.com/reactiveui) and is released under the [MIT license](https://github.com/reactiveui/Maui.Plugins.Popup/blob/main/LICENSE). We welcome contributions of every size, from bug reports and documentation to features and tests.
