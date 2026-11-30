@@ -5,8 +5,8 @@
     <IsTestProject>$(MSBuildProjectName.Contains('Tests'))</IsTestProject>
     <DebugType>embedded</DebugType>
     <Authors>ReactiveUI and Contributors</Authors>
-    <Company>ReactiveUI</Company>
-    <Copyright>Copyright (c) ReactiveUI and Contributors $([System.DateTime]::Now.ToString('yyyy'))</Copyright>
+    <Company>ReactiveUI and Contributors</Company>
+    <Copyright>Copyright (c) ReactiveUI and Contributors</Copyright>
     <PackageIcon>logo.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -59,7 +59,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)..\images\logo.png" Pack="true" PackagePath="\" />
-    <None Include="$(MSBuildThisFileDirectory)..\LICENSE" Pack="true" PackagePath="LICENSE" />
+    <None Include="$(MSBuildThisFileDirectory)..\LICENSE" Pack="true" PackagePath="\" />
     <None Include="$(MSBuildThisFileDirectory)..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
   <!-- MinVer (versioning) — replaces Nerdbank.GitVersioning. Tags are unprefixed
