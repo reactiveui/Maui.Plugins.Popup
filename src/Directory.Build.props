@@ -5,7 +5,7 @@
     <IsTestProject>$(MSBuildProjectName.Contains('Tests'))</IsTestProject>
     <DebugType>embedded</DebugType>
     <Authors>ReactiveUI and Contributors</Authors>
-    <Company>ReactiveUI</Company>
+    <Company>ReactiveUI and Contributors</Company>
     <Copyright>Copyright (c) ReactiveUI and Contributors</Copyright>
     <PackageIcon>logo.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
