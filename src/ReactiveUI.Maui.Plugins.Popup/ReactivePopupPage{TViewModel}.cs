@@ -25,7 +25,7 @@ public abstract class ReactivePopupPage<TViewModel> : ReactivePopupPage, IViewFo
          typeof(ReactivePopupPage<TViewModel>),
          default(TViewModel),
          BindingMode.OneWay,
-         propertyChanged: OnViewModelChanged);
+         propertyChanged: OnTypedViewModelChanged);
 
     /// <summary>Gets or sets the ViewModel to display.</summary>
     /// <remarks>
@@ -44,5 +44,22 @@ public abstract class ReactivePopupPage<TViewModel> : ReactivePopupPage, IViewFo
     {
         base.OnBindingContextChanged();
         ViewModel = BindingContext as TViewModel;
+    }
+
+    /// <summary>Mirrors a typed view model change into the binding context.</summary>
+    /// <param name="bindableObject">The bindable object.</param>
+    /// <param name="oldValue">The old value.</param>
+    /// <param name="newValue">The new value.</param>
+    private static void OnTypedViewModelChanged(BindableObject bindableObject, object oldValue, object? newValue)
+    {
+        ArgumentNullException.ThrowIfNull(bindableObject);
+
+        // A binding context of another type leaves ViewModel null but is never cleared, like Mopups' PopupPage which accepts any binding context.
+        if (newValue is null && bindableObject.BindingContext is not (null or TViewModel))
+        {
+            return;
+        }
+
+        bindableObject.BindingContext = newValue;
     }
 }

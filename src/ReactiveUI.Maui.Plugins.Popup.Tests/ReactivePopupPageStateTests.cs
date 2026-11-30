@@ -69,7 +69,7 @@ public sealed class ReactivePopupPageStateTests
             }
         });
 
-    /// <summary>The generic page follows a model: typed values stick, and a wrong-typed binding context clears both slots unless the view model was already null.</summary>
+    /// <summary>The generic page follows a model: typed values stick, and a wrong-typed binding context is kept while the view model becomes null.</summary>
     /// <returns>A task representing the asynchronous unit test.</returns>
     [Test]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -114,16 +114,7 @@ public sealed class ReactivePopupPageStateTests
                     if (!Equals(value, modelBindingContext))
                     {
                         modelBindingContext = value;
-                        if (value is null or StateViewModel)
-                        {
-                            modelViewModel = (StateViewModel?)value;
-                        }
-                        else if (modelViewModel is not null)
-                        {
-                            // The typed property cannot hold the wrong type, so it writes null back to the binding context.
-                            modelViewModel = null;
-                            modelBindingContext = null;
-                        }
+                        modelViewModel = value as StateViewModel;
                     }
                 }
 
@@ -198,10 +189,10 @@ public sealed class ReactivePopupPageStateTests
         });
     }
 
-    /// <summary>A wrong-typed binding context is cleared when the generic view model was set and kept when it was null.</summary>
+    /// <summary>A wrong-typed binding context is kept and leaves the view model null, whether or not a view model was set first.</summary>
     /// <returns>A task representing the asynchronous unit test.</returns>
     [Test]
-    public async Task GenericPage_WrongTypedBindingContext_ClearsOnlyWhenViewModelWasSet()
+    public async Task GenericPage_WrongTypedBindingContext_IsKeptWhetherOrNotViewModelWasSet()
     {
         var generator = Gen.Int[ExactSlot, DerivedSlot];
 
@@ -217,7 +208,7 @@ public sealed class ReactivePopupPageStateTests
             using (Assert.Multiple())
             {
                 await Assert.That(withViewModel.ViewModel).IsNull();
-                await Assert.That(withViewModel.BindingContext).IsNull();
+                await Assert.That(withViewModel.BindingContext).IsEqualTo(WrongText);
                 await Assert.That(withoutViewModel.ViewModel).IsNull();
                 await Assert.That(withoutViewModel.BindingContext).IsEqualTo(WrongText);
             }
