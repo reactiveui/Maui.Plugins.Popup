@@ -17,6 +17,9 @@
     <ProjectReference Include="..\ReactiveUI.Maui.Plugins.Popup\ReactiveUI.Maui.Plugins.Popup.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="CsCheck" />
+  </ItemGroup>
+  <ItemGroup>
     <Using Include="TUnit.Core" />
     <Using Include="TUnit.Core.Executors" />
     <Using Include="TUnit.Core.Interfaces" />
