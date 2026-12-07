@@ -31,9 +31,9 @@
     </When>
   </Choose>
   <ItemGroup>
-    <PackageVersion Include="StyleSharp.Analyzers" Version="5.2.0" />
-    <PackageVersion Include="PerformanceSharp.Analyzers" Version="5.2.0" />
-    <PackageVersion Include="SecuritySharp.Analyzers" Version="5.2.0" />
+    <PackageVersion Include="StyleSharp.Analyzers" Version="5.3.1" />
+    <PackageVersion Include="PerformanceSharp.Analyzers" Version="5.3.1" />
+    <PackageVersion Include="SecuritySharp.Analyzers" Version="5.3.1" />
     <PackageVersion Include="PublicApiSharp.Analyzers" Version="2.2.0" />
   </ItemGroup>
 </Project>
