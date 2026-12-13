@@ -8,7 +8,7 @@
     <PackageVersion Include="Mopups" Version="1.3.4" />
   </ItemGroup>
   <ItemGroup>
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.100" />
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />
     <PackageVersion Include="System.Reactive" Version="7.0.0" />
     <PackageVersion Include="TUnit" Version="1.90.6" />
     <PackageVersion Include="CsCheck" Version="5.0.2" />
